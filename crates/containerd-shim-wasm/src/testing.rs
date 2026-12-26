@@ -41,6 +41,7 @@ pub struct WasiTest<WasiEngine: Shim> {
 
 impl<WasiEngine: Shim> WasiTestBuilder<WasiEngine> {
     pub fn new() -> Result<Self> {
+        #[cfg(target_os = "linux")]
         containerd_shimkit::zygote::Zygote::init();
 
         // start logging

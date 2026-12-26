@@ -80,6 +80,7 @@ impl Drop for KillGuard {
 
 #[test]
 fn test_handling_signals() -> Result<()> {
+    #[cfg(target_os = "linux")]
     containerd_shimkit::zygote::Zygote::global();
 
     // use a thread scope to ensure we join all threads at the end

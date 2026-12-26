@@ -98,6 +98,7 @@ pub struct Entrypoint<'a> {
     pub source: Source<'a>,
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub(crate) struct WasiContext<'a> {
     pub spec: &'a Spec,
     pub wasm_layers: &'a [WasmLayer],

@@ -40,6 +40,10 @@ trait-variant = "0.1"
 tracing = { workspace = true, optional = true }
 
 [target.'cfg(unix)'.dependencies]
+nix = { workspace = true, features = ["sched", "mount"] }
+containerd-client = "0.8.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
 caps = "0.5"
 # this must match the version pulled by libcontainer
 dbus = { version = "0", features = ["vendored"] }
@@ -49,8 +53,6 @@ libcontainer = { workspace = true, features = [
     "v1",
     "v2",
 ] }
-nix = { workspace = true, features = ["sched", "mount"] }
-containerd-client = "0.8.0"
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { workspace = true, features = [

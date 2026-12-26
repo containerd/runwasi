@@ -1,6 +1,9 @@
-use std::path::{Path, PathBuf};
+use std::path::Path;
+#[cfg(target_os = "linux")]
+use std::path::PathBuf;
 
 use anyhow::{Result, ensure};
+#[cfg(target_os = "linux")]
 use nix::NixPath;
 use oci_spec::runtime::{ProcessBuilder, RootBuilder, SpecBuilder, UserBuilder};
 use tempfile::{TempDir, tempdir_in};
@@ -158,6 +161,7 @@ impl Drop for Task {
     }
 }
 
+#[cfg(target_os = "linux")]
 fn unmount_recursive(root: impl AsRef<Path>) -> Result<()> {
     let root = root.as_ref().to_path_buf();
     tokio::task::spawn_blocking(move || -> Result<()> {
@@ -179,6 +183,11 @@ fn unmount_recursive(root: impl AsRef<Path>) -> Result<()> {
         Ok(())
     });
 
+    Ok(())
+}
+
+#[cfg(not(target_os = "linux"))]
+fn unmount_recursive(_root: impl AsRef<Path>) -> Result<()> {
     Ok(())
 }
 
