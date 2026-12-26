@@ -60,6 +60,8 @@ FEATURES_wasmedge = --no-default-features
 WARNINGS = 
 endif
 
+export CMAKE_POLICY_VERSION_MINIMUM = 3.5
+
 # turn opentelemetry feature on
 FEATURES_wasm ?= -F opentelemetry
 
