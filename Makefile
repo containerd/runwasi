@@ -60,6 +60,8 @@ FEATURES_wasmedge = --no-default-features
 WARNINGS = 
 endif
 
+export CMAKE_POLICY_VERSION_MINIMUM = 3.5
+
 # turn opentelemetry feature on
 FEATURES_wasm ?= -F opentelemetry
 
@@ -268,7 +270,7 @@ pull: pull-app pull-oci pull-oci-artifact pull-http
 	echo "Pulled all images"
 
 pull-%:
-	sudo ctr image pull ghcr.io/containerd/runwasi/wasi-demo-$*:latest
+	sudo ctr image pull --local ghcr.io/containerd/runwasi/wasi-demo-$*:latest
 
 docker/load: dist/img.tar
 	docker load -i $<
