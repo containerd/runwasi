@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798677007220,
+  "lastUpdate": 1798677010136,
   "repoUrl": "https://github.com/containerd/runwasi",
   "entries": {
     "Criterion.rs Benchmark": [
@@ -114264,6 +114264,33 @@ window.BENCHMARK_DATA = {
           {
             "name": "HTTP p95 Latency",
             "value": 3.1,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Brian Goff",
+            "username": "cpuguy83",
+            "email": "cpuguy83@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "b1f1c5a7d738c0ef0140860822a87b3948e25078",
+          "message": "Merge pull request #1152 from containerd/dependabot/github_actions/github/codeql-action-4.36.2\n\nchore(deps): bump github/codeql-action from 4.36.0 to 4.36.2",
+          "timestamp": "2026-12-30T21:24:52Z",
+          "url": "https://github.com/containerd/runwasi/commit/b1f1c5a7d738c0ef0140860822a87b3948e25078"
+        },
+        "date": 1798677009656,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "HTTP p95 Latency",
+            "value": 3.2,
             "unit": "ms"
           }
         ]
