@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798677010136,
+  "lastUpdate": 1798677029153,
   "repoUrl": "https://github.com/containerd/runwasi",
   "entries": {
     "Criterion.rs Benchmark": [
@@ -78598,6 +78598,52 @@ window.BENCHMARK_DATA = {
             "value": 61425357,
             "range": "± 477118",
             "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Brian Goff",
+            "username": "cpuguy83",
+            "email": "cpuguy83@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "b1f1c5a7d738c0ef0140860822a87b3948e25078",
+          "message": "Merge pull request #1152 from containerd/dependabot/github_actions/github/codeql-action-4.36.2\n\nchore(deps): bump github/codeql-action from 4.36.0 to 4.36.2",
+          "timestamp": "2026-12-30T21:24:52Z",
+          "url": "https://github.com/containerd/runwasi/commit/b1f1c5a7d738c0ef0140860822a87b3948e25078"
+        },
+        "date": 1798676988951,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "wamr/memory-usage",
+            "value": 20848,
+            "unit": "kB",
+            "extra": "shim: 15728 kB\nzygote: 5120 kB"
+          },
+          {
+            "name": "wasmedge/memory-usage",
+            "value": 96084,
+            "unit": "kB",
+            "extra": "shim: 78704 kB\nzygote: 17380 kB"
+          },
+          {
+            "name": "wasmer/memory-usage",
+            "value": 28432,
+            "unit": "kB",
+            "extra": "shim: 20716 kB\nzygote: 7716 kB"
+          },
+          {
+            "name": "wasmtime/memory-usage",
+            "value": 29992,
+            "unit": "kB",
+            "extra": "shim: 22692 kB\nzygote: 7300 kB"
           }
         ]
       }
