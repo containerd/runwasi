@@ -6,7 +6,8 @@
 pub mod sandbox;
 pub mod shim;
 
-#[cfg_attr(unix, path = "sys/unix/mod.rs")]
+#[cfg_attr(target_os = "linux", path = "sys/unix/mod.rs")]
+#[cfg_attr(target_os = "macos", path = "sys/macos/mod.rs")]
 #[cfg_attr(windows, path = "sys/windows/mod.rs")]
 pub(crate) mod sys;
 
@@ -19,4 +20,5 @@ pub mod testing;
 /// Tests for runwasi's containerd-shim-wasm.
 mod test;
 
+#[cfg(target_os = "linux")]
 pub(crate) mod containerd;

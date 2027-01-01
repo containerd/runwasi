@@ -13,6 +13,7 @@ pub(crate) trait PathResolve {
         dirs: impl IntoIterator<Item = impl AsRef<Path>>,
     ) -> impl Iterator<Item = PathBuf>;
     /// Like `resolve_in_dirs`, but searches on the entries of `PATH`.
+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
     fn resolve_in_path(&self) -> impl Iterator<Item = PathBuf>;
     /// Like `resolve_in_dirs`, but searches on the entries of `PATH`, and on `cwd`, in that order.
     fn resolve_in_path_or_cwd(&self) -> impl Iterator<Item = PathBuf>;

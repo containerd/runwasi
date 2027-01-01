@@ -338,8 +338,12 @@ impl<T: Instance + Send + Sync, E: EventSender> Local<T, E> {
 
         let i = self.get_instance(req.id()).await?;
         let pid = i.pid();
-        let (exit_code, timestamp) = i.wait().now_or_never().unzip();
+        let (exit_code, timestamp) = i.exited().unzip();
         let timestamp = timestamp.map(ToTimestamp::to_timestamp);
+
+        if exit_code.is_some() {
+            i.mark_exited().await;
+        }
 
         let status = if pid.is_none() {
             Status::CREATED

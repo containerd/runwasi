@@ -16,6 +16,7 @@ use futures::future::FusedFuture as _;
 use futures::stream::FuturesUnordered;
 use futures::{FutureExt as _, StreamExt as _};
 use humantime::{format_duration, parse_duration};
+#[cfg(target_os = "linux")]
 use nix::sys::prctl::set_child_subreaper;
 use serde::Serialize;
 use tokio::signal::ctrl_c;
@@ -85,6 +86,7 @@ struct Cli {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    #[cfg(target_os = "linux")]
     set_child_subreaper(true)?;
     let res1 = main_impl().await;
     let res2 = reap_children().await;

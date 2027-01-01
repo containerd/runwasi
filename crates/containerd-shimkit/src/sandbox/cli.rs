@@ -198,7 +198,7 @@ fn log_mem() {
     log::info!("Zygote peak memory usage was: peak resident set {rss} kB, peak total {tot} kB");
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 fn init_zygote_and_logger(debug: bool, config: &Config) {
     zygote::Zygote::init();
     if config.no_setup_logger {
@@ -212,6 +212,15 @@ fn init_zygote_and_logger(debug: bool, config: &Config) {
         },
         (debug, config.default_log_level.clone()),
     );
+}
+
+#[cfg(all(unix, not(target_os = "linux")))]
+fn init_zygote_and_logger(debug: bool, config: &Config) {
+    if config.no_setup_logger {
+        return;
+    }
+    crate::vendor::containerd_shim::logger::init(debug, &config.default_log_level, "", "")
+        .expect("Failed to initialize logger");
 }
 
 /// Main entry point for the shim.

@@ -60,6 +60,10 @@ FEATURES_wasmedge = --no-default-features
 WARNINGS = 
 endif
 
+ifeq ($(shell uname -s),Darwin)
+FEATURES_wasmedge = --no-default-features --features standalone,plugin
+endif
+
 export CMAKE_POLICY_VERSION_MINIMUM = 3.5
 
 # turn opentelemetry feature on

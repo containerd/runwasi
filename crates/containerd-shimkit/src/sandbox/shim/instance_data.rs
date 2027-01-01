@@ -78,8 +78,17 @@ impl<T: Instance> InstanceData<T> {
     #[cfg_attr(feature = "tracing", tracing::instrument(skip(self), level = "Debug"))]
     pub async fn wait(&self) -> (u32, DateTime<Utc>) {
         let res = self.instance.wait().await;
+        self.mark_exited().await;
+        res
+    }
+
+    pub fn exited(&self) -> Option<(u32, DateTime<Utc>)> {
+        use futures::FutureExt as _;
+        self.instance.wait().now_or_never()
+    }
+
+    pub async fn mark_exited(&self) {
         let mut s = self.state.write().await;
         *s = TaskState::Exited;
-        res
     }
 }
