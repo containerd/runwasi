@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798677566257,
+  "lastUpdate": 1798763521433,
   "repoUrl": "https://github.com/containerd/runwasi",
   "entries": {
     "Criterion.rs Benchmark": [
@@ -78644,6 +78644,52 @@ window.BENCHMARK_DATA = {
             "value": 29992,
             "unit": "kB",
             "extra": "shim: 22692 kB\nzygote: 7300 kB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Brian Goff",
+            "username": "cpuguy83",
+            "email": "cpuguy83@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d8d31d2e9f7d78f2713c4fb3f37ea10a01ca41c5",
+          "message": "Merge pull request #1192 from containerd/dependabot/cargo/xxhash-rust-0.8.21\n\nchore(deps): bump xxhash-rust from 0.8.12 to 0.8.21",
+          "timestamp": "2026-12-31T22:48:58Z",
+          "url": "https://github.com/containerd/runwasi/commit/d8d31d2e9f7d78f2713c4fb3f37ea10a01ca41c5"
+        },
+        "date": 1798763483691,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "wamr/memory-usage",
+            "value": 23688,
+            "unit": "kB",
+            "extra": "shim: 15168 kB\nzygote: 8520 kB"
+          },
+          {
+            "name": "wasmedge/memory-usage",
+            "value": 97340,
+            "unit": "kB",
+            "extra": "shim: 79972 kB\nzygote: 17368 kB"
+          },
+          {
+            "name": "wasmer/memory-usage",
+            "value": 28220,
+            "unit": "kB",
+            "extra": "shim: 19960 kB\nzygote: 8260 kB"
+          },
+          {
+            "name": "wasmtime/memory-usage",
+            "value": 32696,
+            "unit": "kB",
+            "extra": "shim: 25064 kB\nzygote: 7632 kB"
           }
         ]
       }
