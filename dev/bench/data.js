@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798848921660,
+  "lastUpdate": 1798848946354,
   "repoUrl": "https://github.com/containerd/runwasi",
   "entries": {
     "Criterion.rs Benchmark": [
@@ -97057,6 +97057,33 @@ window.BENCHMARK_DATA = {
           {
             "name": "HTTP RPS",
             "value": 19460.7454,
+            "unit": "req/s"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Brian Goff",
+            "username": "cpuguy83",
+            "email": "cpuguy83@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d8d31d2e9f7d78f2713c4fb3f37ea10a01ca41c5",
+          "message": "Merge pull request #1192 from containerd/dependabot/cargo/xxhash-rust-0.8.21\n\nchore(deps): bump xxhash-rust from 0.8.12 to 0.8.21",
+          "timestamp": "2026-12-31T22:48:58Z",
+          "url": "https://github.com/containerd/runwasi/commit/d8d31d2e9f7d78f2713c4fb3f37ea10a01ca41c5"
+        },
+        "date": 1798848906497,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "HTTP RPS",
+            "value": 23959.9027,
             "unit": "req/s"
           }
         ]
