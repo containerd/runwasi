@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798848948895,
+  "lastUpdate": 1798849000350,
   "repoUrl": "https://github.com/containerd/runwasi",
   "entries": {
     "Criterion.rs Benchmark": [
@@ -78806,6 +78806,76 @@ window.BENCHMARK_DATA = {
             "value": 31828,
             "unit": "kB",
             "extra": "shim: 25112 kB\nzygote: 6716 kB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Brian Goff",
+            "username": "cpuguy83",
+            "email": "cpuguy83@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "d8d31d2e9f7d78f2713c4fb3f37ea10a01ca41c5",
+          "message": "Merge pull request #1192 from containerd/dependabot/cargo/xxhash-rust-0.8.21\n\nchore(deps): bump xxhash-rust from 0.8.12 to 0.8.21",
+          "timestamp": "2026-12-31T22:48:58Z",
+          "url": "https://github.com/containerd/runwasi/commit/d8d31d2e9f7d78f2713c4fb3f37ea10a01ca41c5"
+        },
+        "date": 1798848963132,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "end-to-end/wasmtime/wasi-demo-app:latest",
+            "value": 106367647,
+            "range": "± 34227875",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "end-to-end/wasmtime/wasi-demo-oci:latest",
+            "value": 66441871,
+            "range": "± 41502635",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "end-to-end/wasmedge/wasi-demo-app:latest",
+            "value": 94320650,
+            "range": "± 1301736",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "end-to-end/wasmedge/wasi-demo-oci:latest",
+            "value": 100370396,
+            "range": "± 2403003",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "end-to-end/wasmer/wasi-demo-app:latest",
+            "value": 104950245,
+            "range": "± 1571533",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "end-to-end/wasmer/wasi-demo-oci:latest",
+            "value": 111754725,
+            "range": "± 1566802",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "end-to-end/wamr/wasi-demo-app:latest",
+            "value": 62271967,
+            "range": "± 1372645",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "end-to-end/wamr/wasi-demo-oci:latest",
+            "value": 69531985,
+            "range": "± 1188375",
+            "unit": "ns/iter"
           }
         ]
       }
